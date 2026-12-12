@@ -37,13 +37,14 @@ def invoke(role: str, prompt: str, grounding: dict, llm, settings=None):
     result = _invoke(role, prompt, grounding, llm, settings)
     if getattr(llm, "mode", "stub") == "live":
         log.info(
-            "model call role=%s model=%s tokens=%d+%d latency_ms=%.0f provider=%s",
+            "model call role=%s model=%s tokens=%d+%d latency_ms=%.0f provider=%s gateway=%s",
             role,
             result.model,
             result.prompt_tokens,
             result.completion_tokens,
             result.latency_ms,
             getattr(settings, "provider", "openai"),
+            getattr(result, "gateway", "?"),
         )
     return result
 
@@ -56,7 +57,8 @@ def _invoke(role: str, prompt: str, grounding: dict, llm, settings=None):
             try:
                 return _run_crewai(crewai, role, prompt, grounding, settings)
             except Exception as exc:  # noqa: BLE001 -- fall back, but say so
-                log.warning("crewai run failed (%s); falling back to a direct call", type(exc).__name__)
+                log.warning("crewai run failed (%s: %s); falling back to a direct call",
+                            type(exc).__name__, str(exc)[:200])
     return llm.complete_json(role, prompt, grounding)
 
 

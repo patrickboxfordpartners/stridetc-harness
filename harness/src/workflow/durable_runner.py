@@ -110,6 +110,7 @@ class LocalCheckpointRunner:
                 "llm_calls": usage["calls"],
                 "prompt_tokens": usage["prompt_tokens"],
                 "completion_tokens": usage["completion_tokens"],
+                "gateways": usage.get("gateways", []),
                 "attempts": attempts,
             })
             log.info("step %d %-20s %s (%d model call(s))", idx, step.name, status, usage["calls"])

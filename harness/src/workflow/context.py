@@ -16,7 +16,7 @@ class PauseForApproval(Exception):
 
 
 def empty_usage() -> dict:
-    return {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
+    return {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "gateways": []}
 
 
 @dataclass
@@ -48,4 +48,7 @@ class Context:
         bucket["calls"] += result.calls
         bucket["prompt_tokens"] += result.prompt_tokens
         bucket["completion_tokens"] += result.completion_tokens
+        gateway = getattr(result, "gateway", "")
+        if gateway and gateway not in bucket.setdefault("gateways", []):
+            bucket["gateways"].append(gateway)
         return result
