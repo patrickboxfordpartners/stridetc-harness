@@ -1,0 +1,26 @@
+[project]
+name = "stridetc-harness"
+version = "0.1.0"
+description = "Durable multi-agent real estate transaction coordinator harness"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+# Optional vendors. The harness runs fully without any of these: see src/graph/client.py
+# (SQLite fallback), src/llm/client.py (deterministic stub) and src/workflow/durable_runner.py
+# (local checkpoint runner).
+crew = ["crewai>=0.60"]
+neo4j = ["neo4j>=5.14"]
+relate = ["relate-db"]
+durable = ["dapr-ext-workflow"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+stridetc-harness = "src.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.uv]
+package = false

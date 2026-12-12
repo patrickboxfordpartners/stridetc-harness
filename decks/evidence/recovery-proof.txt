@@ -1,0 +1,14 @@
+clean run:   graph hash ca7c1fb8c4e915f536ab7473358be537c9d73c28aa9a1878ff0499e4a18ea89e
+crash+resume: graph hash ca7c1fb8c4e915f536ab7473358be537c9d73c28aa9a1878ff0499e4a18ea89e
+identical:   yes
+
+trace block:
+  trace_id=20261211T203423Z
+  retried_steps=["await_approval"]
+  failed_steps=[]
+  exporter=local-artifact-only
+
+graph summary:
+  nodes=22 edges=32 docs=3 contingencies=4 open_risks=6
+  critical=PANEL_FPE
+  dependency_chain=txn_001:cont:financing -> txn_001:cont:appraisal -> txn_001:cont:inspection

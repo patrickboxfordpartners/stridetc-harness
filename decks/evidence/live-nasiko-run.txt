@@ -1,0 +1,28 @@
+StrideTC harness - live run through the Nasiko router, Anthropic upstream
+Provider nasiko (LLM_PROVIDER=nasiko, model claude-haiku-5-5), run 2026-12-11.
+Cluster free at https://free.app.nasiko.com, agent 05d19c55-f1a7-45d8-9997-ac0e78b379f7,
+attached LLM config "stridetc-harness" (anthropic, pinned claude-haiku-5-5, secret ANTHROPIC_API_KEY).
+Commands: scripts/wire_check.py --only nasiko; python -m src.main run --txn txn_001 --auto-approve
+
+gateway check
+  nasiko router    PASS   2475 ms   model=claude-haiku-5-5 tokens=71+9
+
+run 20261211T230154Z  status=completed  runner=local-checkpoint  runtime={'approval_min_severity': 'high', 'durable_runtime': 'local-checkpoint', 'graph_backend_requested': 'auto', 'llm_mode': 'live', 'llm_provider': 'nasiko', 'model': 'router'}  graph backend=relate
+  [0] extract_documents  executed     model calls: 1  tokens 275+601
+  [1] map_contingencies  executed     model calls: 1  tokens 289+1587
+  [2] analyze_blockers   executed     model calls: 1  tokens 551+2960
+  [3] await_approval     executed     model calls: 0  tokens 0+0
+  [4] plan_tasks         executed     model calls: 1  tokens 243+841
+  [5] issue_clearance    executed     model calls: 0  tokens 0+0
+  totals: steps_executed=6 re_executed=0 replayed=0 llm_calls=4 tokens 1358 in / 5989 out
+  graph: 22 nodes, 32 edges, 6 open risk(s), backend=relate
+  artifact: runs/wf-txn_001/run-10-20261211T230154Z.json
+
+graph summary (inspect-graph --txn txn_001)
+  contingencies 4, documents 3, tasks 4, decisions 1, open_risks 6, nodes 22, edges 32
+  critical_risks: PANEL_FPE
+  dependency_chain: txn_001:cont:financing -> txn_001:cont:appraisal -> txn_001:cont:inspection
+
+known gap at time of run: the CrewAI code path logs "Missing credentials" from LiteLLM
+(provider openai) and the runner falls back to the direct Nasiko call, so every step
+above is a real model call but not a CrewAI-orchestrated one.

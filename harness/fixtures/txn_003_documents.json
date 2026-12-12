@@ -1,0 +1,37 @@
+{
+  "transaction_id": "txn_003",
+  "property": {
+    "address": "219 Larkspur Row, Twin Bridges, MT 59718",
+    "type": "single_family",
+    "list_price": 512000,
+    "agreed_price": 505000,
+    "earnest_money": 10000
+  },
+  "closing_date": "2026-02-20",
+  "buyer": {"name": "Marisol Vega", "email": "marisol.vega@example.com"},
+  "seller": {"name": "Clifford and Anne Baird", "email": "bairdsale@example.com"},
+  "buyer_agent": {"name": "Tomas Lindqvist", "brokerage": "Northfield Partners", "email": "tomas@northfield.example"},
+  "documents": [
+    {
+      "document_id": "doc_pa_003",
+      "kind": "purchase_agreement",
+      "title": "Residential Purchase Agreement",
+      "received": "2026-01-15",
+      "text": "Buyer Marisol Vega agrees to purchase 219 Larkspur Row from Clifford and Anne Baird for 505,000 dollars with 10,000 dollars earnest money. Closing on or before February 20, 2026. Contingent on a satisfactory inspection within 7 days, buyer financing within 21 days, and the appraisal meeting the purchase price. Seller to provide a septic inspection certificate before closing."
+    },
+    {
+      "document_id": "doc_septic_003",
+      "kind": "inspection_report",
+      "title": "Septic System Evaluation",
+      "received": "2026-02-02",
+      "text": "Septic evaluation February 1, 2026: drain field shows ponding and the tank has not been pumped since installation. County records list the system as a 1988 permit, which predates current setback requirements. Replacement is likely required for a mortgage; estimated 22,000 to 30,000 dollars. Seller has not yet provided a certificate."
+    },
+    {
+      "document_id": "doc_title_003",
+      "kind": "title_commitment",
+      "title": "Title Commitment",
+      "received": "2026-01-30",
+      "text": "Title commitment lists an unrecorded easement for an access road crossing the northeast corner of the parcel, and a judgment lien against Clifford Baird filed March 2024 for 18,400 dollars. Title cannot be conveyed clear until the lien is satisfied or bonded."
+    }
+  ]
+}

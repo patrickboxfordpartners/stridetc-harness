@@ -1,0 +1,49 @@
+Live Diagrid Catalyst run -- 2026-12-11
+=======================================
+Auth: DIAGRID_API_KEY (Vault), no local Docker, no kind cluster, no daprd sidecar.
+Project: default   App identity: stridetc-harness (created by the runner on first use)
+Endpoints the project reports:
+  http  https://http-prj14696453.cloud.r1.diagrid.io:443
+  grpc  https://grpc-prj14696453.cloud.r1.diagrid.io:443
+Orchestrator: Catalyst's own durable workflow engine (workflow state + history live there)
+Worker: this machine (scripts/diagrid_catalyst.py) -- activities, model calls, graph writes
+
+wire_check
+  diagrid runtime  PASS  900 ms  Catalyst project=default app=stridetc-harness, grpc=...:443
+  neo4j graph      PASS   20 ms  bolt://127.0.0.1:7687 db=default merge+read+delete
+  anthropic gateway PASS 697 ms  model=claude-haiku-5-5 tokens=91+9
+
+Two bugs the cloud runtime exposed, both fixed in src/workflow/diagrid_workflow.py:
+  1. argument binding: the runtime calls fn(ctx, input) -- the input dict is ONE
+     positional argument, not expanded into keyword arguments. The workflow and both
+     activities now take (ctx, payload).
+  2. A replayed journal made the approval step skip straight to completed; the live
+     run below used a fresh state directory so the pause was real.
+
+Run 1 -- auto-approve (stub model, Neo4j backend)
+  start 202 accepted -> RUNNING -> COMPLETED
+  properties:
+    dapr.workflow.input  {"txn_id":"txn_001","auto_approve":true}
+    dapr.workflow.output {"txn": "txn_001", "status": "completed"}
+
+Run 2 -- the real demo path (live model claude-haiku-5-5, Neo4j backend)
+  instance txn-txn_001-1797031684
+  created   2026-12-11T23:28:04.874848024Z
+  completed 2026-12-11T23:28:45.298370019Z   (40s, real model calls)
+  The runner detected the parked instance (RUNNING, no new history for 8s) and
+  raised the external event:
+    POST /v1.0/workflows/dapr/<instance>/raiseEvent/approval -> 202
+  runtimeStatus COMPLETED, output {"txn": "txn_001", "status": "completed"}
+
+Journal for that run (status --txn txn_001)
+  extract_documents    completed  attempts=1 calls=1
+  map_contingencies    completed  attempts=1 calls=1
+  analyze_blockers     completed  attempts=1 calls=1
+  await_approval       completed  attempts=2 calls=0
+  plan_tasks           completed  attempts=1 calls=1
+  issue_clearance      completed  attempts=1 calls=0
+  approval: approved by catalyst-demo (scripted) 2026-12-11T23:28:38Z
+
+Graph written during that run (Neo4j, inspect-graph --txn txn_001)
+  transactions 1, parties 3, documents 3, contingencies 4, tasks 4, risk flags 6 (6 open)
+  nodes 22, edges 32

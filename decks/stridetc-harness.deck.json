@@ -1,0 +1,356 @@
+{
+  "version": 1,
+  "title": "StrideTC Harness \u2014 durable transaction coordination",
+  "theme": {
+    "background": "#0F0F11",
+    "surface": "#1C1C1E",
+    "text": "#EDEDEB",
+    "muted": "#8a8f98",
+    "accent": "#C17F24",
+    "accent2": "#D4952D",
+    "font": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif",
+    "heading": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif",
+    "style": "grid",
+    "pack": "amber",
+    "grade": "warm",
+    "grade": "warm",
+    "art": {
+      "mood": "late-night engineering, precise, honest",
+      "palette": "warm amber on near-black, one lamp on a desk, paper and keys",
+      "subjects": "real homes at night, contracts under a work lamp, keys on a table",
+      "avoid": "stock handshakes, smiling suits, boardrooms",
+      "grade": "warm"
+    }
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "kicker": "Diagrid \u00d7 CrewAI \u00d7 Relate \u00b7 2026",
+      "title": "A closing coordinator you can kill mid-sentence",
+      "subtitle": "Six durable steps. Killed at step 3, it finishes the same graph.",
+      "background": "public/generated/house-night.jpg",
+      "imageFocus": [
+        72,
+        55
+      ],
+      "alt": "A suburban house at night with warm light in the windows",
+      "credit": "Generated for this deck",
+      "tone": "dark",
+      "notes": "Open on the outcome: a worker you can kill at any point that still lands the transaction in a correct state. Two commands reproduce it live."
+    },
+    {
+      "layout": "statement",
+      "kicker": "The problem",
+      "title": "A closing is a chain of steps that stops halfway",
+      "highlight": "stops halfway",
+      "body": "Six dependents, forty pages of evidence, one contractual date.",
+      "tone": "light",
+      "notes": "Buyers, sellers, agents and lenders each hold a piece. When a step dies mid-flight, somebody rebuilds state from email. That cost is what this removes."
+    },
+    {
+      "layout": "steps",
+      "kicker": "The workflow, part one",
+      "title": "Six dependent steps turn documents into a clearance",
+      "items": [
+        {
+          "tag": "1",
+          "title": "Extract",
+          "body": "Parties, dates and contingencies from three documents."
+        },
+        {
+          "tag": "2",
+          "title": "Map",
+          "body": "Every clause tied to the document that evidences it."
+        },
+        {
+          "tag": "3",
+          "title": "Rank",
+          "body": "A panel that will not trip, a lien, an assessment: worst first."
+        }
+      ],
+      "notes": "The order is contractual, not decorative. Extraction is grounded in plain rules so the model can be checked against something."
+    },
+    {
+      "layout": "timeline",
+      "kicker": "The workflow, part two",
+      "title": "Then a human gate, owned tasks, one clearance",
+      "items": [
+        {
+          "tag": "Step 4",
+          "title": "Human gate",
+          "body": "A critical defect pauses the run until a person decides."
+        },
+        {
+          "tag": "Step 5",
+          "title": "Plan",
+          "body": "One dated task per open contingency, with a named owner."
+        },
+        {
+          "tag": "Step 6",
+          "title": "Clear",
+          "body": "A decision node tied to every task it resolves."
+        }
+      ],
+      "notes": "The gate sits between ranking and planning because that is where a person has to say yes. Its decision is stored, so a restarted process finds it."
+    },
+    {
+      "layout": "statement",
+      "kicker": "Why it matters",
+      "title": "A retry that repeats a finished step is a double charge",
+      "highlight": "double charge",
+      "body": "One wire sent twice is a lawsuit.",
+      "background": "public/stock/house-dusk.jpg",
+      "imageFocus": [
+        70,
+        55
+      ],
+      "alt": "A house at dusk with lit windows",
+      "credit": "Photo by Pexels on Pixabay",
+      "tone": "dark",
+      "notes": "The stakes slide. Nobody cares about a workflow engine until a retry costs money in the real world."
+    },
+    {
+      "layout": "section",
+      "kicker": "01",
+      "title": "The build",
+      "subtitle": "Three vendors, one workflow.",
+      "background": "public/stock/closing-docs.jpg",
+      "imageFocus": [
+        60,
+        50
+      ],
+      "alt": "Contract pages under a work lamp",
+      "credit": "Photo by AymaneJed on Pixabay",
+      "tone": "dark",
+      "notes": "One minute on architecture, then the crash. If time is short, spend it on the recovery slides."
+    },
+    {
+      "layout": "diagram",
+      "title": "Every side effect is an activity, never an opinion",
+      "diagram": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "docs",
+            "label": "Documents",
+            "icon": "file"
+          },
+          {
+            "id": "analyze",
+            "label": "Analyze",
+            "icon": "database"
+          },
+          {
+            "id": "gate",
+            "label": "Human gate",
+            "icon": "shield-check"
+          },
+          {
+            "id": "plan",
+            "label": "Plan",
+            "icon": "workflow"
+          },
+          {
+            "id": "clear",
+            "label": "Clearance",
+            "icon": "check"
+          }
+        ],
+        "edges": [
+          {
+            "from": "docs",
+            "to": "analyze"
+          },
+          {
+            "from": "analyze",
+            "to": "gate"
+          },
+          {
+            "from": "gate",
+            "to": "plan"
+          },
+          {
+            "from": "plan",
+            "to": "clear"
+          }
+        ],
+        "highlight": "gate"
+      },
+      "notes": "The orchestrator only sequences. Every model call and graph write lives in an activity, and the approval is a durable external event, which is why it survives a restart."
+    },
+    {
+      "layout": "features",
+      "title": "Every model call and graph write is checkpointed",
+      "items": [
+        {
+          "icon": "database",
+          "title": "Journal first",
+          "body": "A step's result is written before the next step starts."
+        },
+        {
+          "icon": "layers",
+          "title": "MERGE only",
+          "body": "Natural-id keys, so re-runs cannot duplicate a node."
+        },
+        {
+          "icon": "clock",
+          "title": "Approval is an event",
+          "body": "A paused run waits for another process's decision.",
+          "image": "public/generated/keys-deed.jpg",
+          "focus": [
+            60,
+            55
+          ],
+          "alt": "Brass keys beside a folded deed on a dark table"
+        },
+        {
+          "icon": "activity",
+          "title": "A trace per run",
+          "body": "Trace id, events, retried and failed steps."
+        }
+      ],
+      "notes": "Four mechanisms, each testable alone. The graph is Relate, embedded and file-backed, so the whole demo needs no server."
+    },
+    {
+      "layout": "metric",
+      "kicker": "Recovery, measured",
+      "title": "Killed at step 3, zero repeated model calls",
+      "stats": [
+        {
+          "value": "0",
+          "label": "model calls for replayed steps"
+        },
+        {
+          "value": "3",
+          "label": "steps replayed from the journal"
+        },
+        {
+          "value": "1",
+          "label": "step re-executed, the one in flight"
+        }
+      ],
+      "body": "SIGKILL after the blockers were written, before that step's result was journalled.",
+      "tone": "light",
+      "ownData": true,
+      "notes": "The number to remember: replay costs nothing. Only the step that was mid-flight runs again, and its MERGE writes keep it duplicate-free."
+    },
+    {
+      "layout": "split",
+      "title": "Same hash: the crash left no trace in the data",
+      "body": "sha256 of the canonical graph snapshot, clean run versus crash-and-resume.",
+      "bullets": [
+        "clean run \u00b7 ca7c1fb8\u2026",
+        "SIGKILL at step 3 \u00b7 ca7c1fb8\u2026",
+        "identical: yes"
+      ],
+      "image": "public/stock/closing-docs.jpg",
+      "imageSide": "right",
+      "alt": "A hand signing contract pages",
+      "credit": "Photo by AymaneJed on Pixabay",
+      "ownData": true,
+      "notes": "Hashes settle correctness without argument: the same fixture, clean and after a kill, yields the same 22 nodes and 32 edges."
+    },
+    {
+      "layout": "table",
+      "title": "Same six steps, two runtimes, honest edges",
+      "table": {
+        "columns": [
+          "",
+          "Local journal",
+          "Diagrid workflow"
+        ],
+        "rows": [
+          [
+            "Runs in this repo",
+            "Yes, today",
+            "Yes: Diagrid Catalyst"
+          ],
+          [
+            "Crash and resume",
+            "Verified, six steps",
+            "Approval as an event, completed"
+          ],
+          [
+            "Needs",
+            "Python 3.12",
+            "DIAGRID_API_KEY, no Docker"
+          ]
+        ],
+        "highlight": 1
+      },
+      "notes": "Both runtimes ran. The Catalyst run used the real model, parked on the approval event, and the runner raised it; the instance completed in 40 seconds. Evidence is in decks/evidence/live-diagrid-catalyst-run.txt."
+    },
+    {
+      "layout": "poster",
+      "title": "Kill it. Check the hash.",
+      "background": "public/generated/house-night.jpg",
+      "imageFocus": [
+        40,
+        60
+      ],
+      "alt": "A dark house exterior with a few lit windows",
+      "credit": "Generated for this deck",
+      "tone": "dark",
+      "notes": "Breather after two dense slides, and the line to leave in the room. True because of the journal and MERGE, not because of retries."
+    },
+    {
+      "layout": "compare",
+      "title": "What is verified, and what is designed for",
+      "items": [
+        {
+          "title": "Verified in this build",
+          "points": [
+            "Neo4j Bolt backend, same hash as SQLite",
+            "Crash matrix, every step",
+            "Neo4j crash-resume, 5 replayed, 0 calls",
+            "Diagrid Catalyst run, approval as an event",
+            "Anthropic, real model calls"
+          ]
+        },
+        {
+          "title": "Designed for, not run",
+          "tag": "Open",
+          "points": [
+            "Local Dapr sidecar (needs Docker)",
+            "Nasiko trace ingest (no URL set)",
+            "CrewAI orchestration (falls back)"
+          ]
+        }
+      ],
+      "notes": "Left is run, with artifacts on disk: decks/evidence/live-neo4j-run.txt and live-diagrid-catalyst-run.txt. Neo4j 5.26 carried the six steps through a kill at step 5 and resumed it, and the stub run produced the same graph hash on Neo4j and SQLite. Catalyst held the workflow state and the approval event; the model calls were real. The right column stays honest: no local sidecar, no trace ingest URL, and the CrewAI path still logs a LiteLLM credential error and falls back to a direct call."
+    },
+    {
+      "layout": "columns",
+      "title": "Three synthetic deals cover the ugly cases",
+      "columns": [
+        {
+          "title": "txn_001 \u00b7 22 nodes",
+          "body": "Federal Pacific panel, roof at end of life, appraisal outstanding. A critical gate stops the run."
+        },
+        {
+          "title": "txn_002 \u00b7 20 nodes",
+          "body": "Special assessment, thin reserves, litigation, condo warrantability, no rate lock."
+        },
+        {
+          "title": "txn_003 \u00b7 20 nodes",
+          "body": "Judgment lien and a failing septic system, outside the clauses the parser first saw."
+        }
+      ],
+      "notes": "The fixtures are synthetic on purpose: invented names, example domains, no real deal. They exercise the failures that stall real closings."
+    },
+    {
+      "layout": "closing",
+      "title": "Kill it yourself in two commands",
+      "subtitle": "simulate_crash.py --step 3, then run --txn txn_001",
+      "background": "public/generated/keys-deed.jpg",
+      "imageFocus": [
+        60,
+        55
+      ],
+      "alt": "Brass house keys on a dark table beside a deed",
+      "credit": "Generated for this deck",
+      "tone": "dark",
+      "notes": "End on the invitation: two commands, a hash to compare, and a README that says which vendor path is proven and which is not."
+    }
+  ]
+}

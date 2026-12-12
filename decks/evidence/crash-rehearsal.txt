@@ -1,0 +1,16 @@
+$ python simulate_crash.py --txn txn_001 --step 3 --mode after --auto-approve
++ /vercel/sandbox/repo/harness/.venv/bin/python -m src.main run --txn txn_001 --crash-at-step 3 --crash-mode after --auto-approve
+
+process exited with -9 (killed by SIGKILL as intended)
+
+$ python -m src.main run --txn txn_001 --auto-approve
+run 20261211T203423Z on wf-txn_001: completed
+  [0] extract_documents    replayed     model calls: 0
+  [1] map_contingencies    replayed     model calls: 0
+  [2] analyze_blockers     replayed     model calls: 0
+  [3] await_approval       re-executed  model calls: 0
+  [4] plan_tasks           executed     model calls: 1
+  [5] issue_clearance      executed     model calls: 0
+  totals: {'steps_executed': 2, 'steps_re_executed': 1, 'steps_replayed': 3, 'llm_calls': 1, 'prompt_tokens': 54, 'completion_tokens': 97}
+  graph: 22 nodes, 32 edges, 6 open risk(s), backend=relate
+  artifact: /tmp/ev/runs/wf-txn_001/run-01-20261211T203423Z.json
