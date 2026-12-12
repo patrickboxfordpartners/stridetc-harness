@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import signal
 import sys
 import time
 from pathlib import Path
@@ -93,7 +94,8 @@ def check() -> int:
     return 0
 
 
-def run(txn: str, auto_approve: bool, approve_after: float) -> int:
+def run(txn: str, auto_approve: bool, approve_after: float,
+        kill_after: float | None = None, purge: bool = False) -> int:
     app = ensure_app()
     token = app["status"]["apiToken"]
     http, grpc = endpoints()
@@ -110,7 +112,7 @@ def run(txn: str, auto_approve: bool, approve_after: float) -> int:
         return 5
     print(f"worker ready; orchestrating on Catalyst project={PROJECT} app={APP}")
 
-    instance = f"txn-{txn}-{int(time.time())}"
+    instance = f"closing-txn-{txn}"
     headers = {"dapr-api-token": token, "content-type": "application/json"}
     start = httpx.post(
         f"{http}/v1.0/workflows/dapr/{WORKFLOW}/start",
@@ -119,17 +121,26 @@ def run(txn: str, auto_approve: bool, approve_after: float) -> int:
         json={"txn_id": txn, "auto_approve": auto_approve},
         timeout=60,
     )
+    print(f"instance: {instance}")
     print("start:", start.status_code, start.text[:200])
-    if start.status_code >= 300:
+    if start.status_code >= 300 and "exists" in start.text.lower():
+        print("instance already exists -> attaching (resume)")
+    elif start.status_code >= 300:
         runtime.shutdown()
         return 5
 
     approved = False
     deadline = time.time() + 600
+    kill_deadline = time.time() + kill_after if kill_after else None
     status = {}
     last_update = ""
     idle_since = time.time()
     while time.time() < deadline:
+        if kill_deadline and not approved and time.time() >= kill_deadline:
+            print(f"  SIGKILL self at {time.time() - kill_deadline + kill_after:.1f}s "
+                  f"while the instance is {status.get('runtimeStatus', 'starting')}")
+            sys.stdout.flush()
+            os.kill(os.getpid(), signal.SIGKILL)
         r = httpx.get(f"{http}/v1.0/workflows/dapr/{instance}", headers=headers, timeout=30)
         status = r.json() if r.status_code == 200 else {"error": r.text[:200]}
         state = (status.get("runtimeStatus") or "").upper()
@@ -156,7 +167,11 @@ def run(txn: str, auto_approve: bool, approve_after: float) -> int:
         time.sleep(3)
 
     print(json.dumps(status, indent=1)[:1200])
-    httpx.post(f"{http}/v1.0/workflows/dapr/{instance}/purge", headers=headers, timeout=30)
+    if purge:
+        httpx.post(f"{http}/v1.0/workflows/dapr/{instance}/purge", headers=headers, timeout=30)
+        print(f"purged {instance}")
+    else:
+        print(f"kept {instance} - status endpoint and console history survive this run")
     runtime.shutdown()
     ok = (status.get("runtimeStatus") or "").upper() == "COMPLETED"
     print("COMPLETED on Catalyst" if ok else "did not complete")
@@ -175,10 +190,15 @@ def main() -> int:
     r.add_argument("--auto-approve", action="store_true")
     r.add_argument("--approve-after", type=float, default=8.0,
                    help="seconds to wait before raising the approval event")
+    r.add_argument("--kill-after", type=float, default=None,
+                   help="SIGKILL this worker N seconds in, to rehearse activity retry")
+    r.add_argument("--purge", action="store_true",
+                   help="delete the instance at the end (off by default: keep the history)")
     args = p.parse_args()
     if args.check or args.cmd is None:
         return check()
-    return run(args.txn, args.auto_approve, args.approve_after)
+    return run(args.txn, args.auto_approve, args.approve_after,
+               kill_after=args.kill_after, purge=args.purge)
 
 
 if __name__ == "__main__":
