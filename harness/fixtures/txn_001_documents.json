@@ -1,0 +1,37 @@
+{
+  "transaction_id": "txn_001",
+  "property": {
+    "address": "1408 Bellflower Lane, Cedar Falls, OH 45321",
+    "type": "single_family",
+    "list_price": 415000,
+    "agreed_price": 402500,
+    "earnest_money": 8000
+  },
+  "closing_date": "2026-02-27",
+  "buyer": {"name": "Dana Whitlock", "email": "dana.whitlock@example.com"},
+  "seller": {"name": "Mercer Family Trust", "email": "closings@mercertrust.example"},
+  "buyer_agent": {"name": "Priya Raman", "brokerage": "Ridgeway Realty", "email": "priya@ridgeway.example"},
+  "documents": [
+    {
+      "document_id": "doc_pa_001",
+      "kind": "purchase_agreement",
+      "title": "Residential Purchase Agreement",
+      "received": "2026-01-09",
+      "text": "Buyer Dana Whitlock agrees to purchase 1408 Bellflower Lane from Mercer Family Trust for 402,500 dollars with 8,000 dollars earnest money held by Ridgeway Realty Escrow. Closing to occur on or before February 27, 2026. This offer is contingent on: (a) buyer obtaining a loan commitment within 21 days of acceptance; (b) a satisfactory home inspection within 10 days of acceptance, with the buyer's right to terminate or request repairs; (c) seller delivering clear title and a satisfactory title commitment within 14 days; (d) the property appraising at or above the purchase price, ordered by the lender no later than February 6, 2026."
+    },
+    {
+      "document_id": "doc_insp_001",
+      "kind": "inspection_report",
+      "title": "Home Inspection Report",
+      "received": "2026-01-16",
+      "text": "Inspection performed January 15, 2026. Roof covering is at end of service life: granule loss across the south slope and three lifted shingles; recommend replacement within 12 months, estimated 14,000 to 18,000 dollars. Electrical panel is a Federal Pacific Stab-Lok: known failure-to-trip risk, recommend evaluation by a licensed electrician and replacement before occupancy. Water heater flue lacks a proper draft hood, a safety hazard. Foundation shows no structural movement. Buyer requests repair credits for the roof and panel."
+    },
+    {
+      "document_id": "doc_lender_001",
+      "kind": "lender_conditions",
+      "title": "Conditional Loan Approval",
+      "received": "2026-01-28",
+      "text": "Conditional approval issued January 28, 2026 for a 30-year conventional loan of 322,000 dollars. Conditions before clear-to-close: (1) updated pay stubs covering the last 30 days; (2) a signed repair agreement with the appraiser confirming the roof and electrical panel items are complete or credited; (3) evidence of homeowner insurance with the lender named as mortgagee; (4) the appraisal report, which is ordered and not yet received."
+    }
+  ]
+}

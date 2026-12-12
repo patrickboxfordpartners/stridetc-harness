@@ -1,0 +1,21 @@
+StrideTC harness - live run against the real Anthropic API
+Provider anthropic (LLM_PROVIDER=anthropic, model claude-haiku-5-5), run 2026-12-11.
+Commands: scripts/wire_check.py --only gateway; python -m src.main run|approve|run --txn txn_001
+
+run 20261211T221910Z  status=paused  runner=local-checkpoint  runtime={'approval_min_severity': 'high', 'durable_runtime': 'local-checkpoint', 'graph_backend_requested': 'auto', 'llm_gateway': 'deterministic-stub', 'llm_mode': 'stub', 'llm_provider': 'stub', 'model': 'stub-v1'}  graph backend=relate
+  [0] extract_documents  executed     model calls: 1  tokens 67+110
+  [1] map_contingencies  executed     model calls: 1  tokens 59+116
+  [2] analyze_blockers   executed     model calls: 1  tokens 61+264
+  [3] await_approval     awaiting     model calls: 0  tokens 0+0
+  totals: steps_executed=3 re_executed=0 replayed=0 llm_calls=3 tokens 187 in / 490 out
+  graph: 17 nodes, 22 edges, hash a50dffba9290924b
+
+run 20261211T221914Z  status=completed  runner=local-checkpoint  runtime={'approval_min_severity': 'high', 'durable_runtime': 'local-checkpoint', 'graph_backend_requested': 'auto', 'llm_gateway': 'deterministic-stub', 'llm_mode': 'stub', 'llm_provider': 'stub', 'model': 'stub-v1'}  graph backend=relate
+  [0] extract_documents  replayed     model calls: 0  tokens 0+0
+  [1] map_contingencies  replayed     model calls: 0  tokens 0+0
+  [2] analyze_blockers   replayed     model calls: 0  tokens 0+0
+  [3] await_approval     re-executed  model calls: 0  tokens 0+0
+  [4] plan_tasks         executed     model calls: 1  tokens 54+97
+  [5] issue_clearance    executed     model calls: 0  tokens 0+0
+  totals: steps_executed=2 re_executed=1 replayed=3 llm_calls=1 tokens 54 in / 97 out
+  graph: 22 nodes, 32 edges, hash 73b703b0168d797a

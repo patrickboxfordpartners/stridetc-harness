@@ -1,0 +1,37 @@
+{
+  "transaction_id": "txn_002",
+  "property": {
+    "address": "77 Harborview Court Unit 3B, Port Cobalt, ME 04102",
+    "type": "condo",
+    "list_price": 289000,
+    "agreed_price": 289000,
+    "earnest_money": 5000
+  },
+  "closing_date": "2026-03-13",
+  "buyer": {"name": "Owen Adeyemi", "email": "owen.adeyemi@example.com"},
+  "seller": {"name": "Halvorsen Holdings LLC", "email": "deals@halvorsenholdings.example"},
+  "buyer_agent": {"name": "Priya Raman", "brokerage": "Ridgeway Realty", "email": "priya@ridgeway.example"},
+  "documents": [
+    {
+      "document_id": "doc_pa_002",
+      "kind": "purchase_agreement",
+      "title": "Condominium Purchase Agreement",
+      "received": "2026-01-22",
+      "text": "Buyer Owen Adeyemi agrees to purchase Unit 3B, 77 Harborview Court from Halvorsen Holdings LLC for 289,000 dollars with 5,000 dollars earnest money. Closing on or before March 13, 2026. Contingent on: (a) buyer review of the condominium association budget, reserve study and minutes within 7 days of receipt; (b) buyer obtaining financing at or below 6.25 percent within 30 days; (c) a satisfactory inspection within 10 days. Association documents were delivered January 23, 2026."
+    },
+    {
+      "document_id": "doc_hoa_002",
+      "kind": "hoa_disclosure",
+      "title": "Condominium Association Disclosure Package",
+      "received": "2026-01-23",
+      "text": "Reserve fund balance is 41,200 dollars against a reserve study recommendation of 310,000 dollars. A special assessment of 6,800 dollars per unit for facade masonry was approved by the board on December 4, 2025, payable in three installments beginning March 1, 2026. Minutes from October 2025 note a pending lawsuit against the association regarding water intrusion in building B. Master insurance policy expires August 30, 2026."
+    },
+    {
+      "document_id": "doc_lender_002",
+      "kind": "lender_conditions",
+      "title": "Pre-Approval Letter",
+      "received": "2026-01-20",
+      "text": "Pre-approval for 260,000 dollars at 6.5 percent on a 30-year fixed product, valid until March 1, 2026. Rate lock not yet placed. Condominium project must pass a warrantability review before the loan can proceed."
+    }
+  ]
+}
